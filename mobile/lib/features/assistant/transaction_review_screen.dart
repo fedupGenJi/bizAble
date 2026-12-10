@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_state.dart';
 import '../../app/biz_able_theme.dart';
@@ -118,8 +118,9 @@ class _TransactionReviewScreenState extends State<TransactionReviewScreen> {
 
   String? _positiveInteger(String? value, String label) {
     final parsed = int.tryParse((value ?? '').trim());
-    if (parsed == null || parsed <= 0)
+    if (parsed == null || parsed <= 0) {
       return 'Enter a whole number above zero.';
+    }
     return null;
   }
 

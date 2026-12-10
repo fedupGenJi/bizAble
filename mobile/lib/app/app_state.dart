@@ -6,9 +6,9 @@ import '../domain/business_summary.dart';
 import '../domain/business_transaction.dart';
 
 class AppState extends ChangeNotifier {
-  AppState({required BusinessRepository repository}) : _repository = repository;
+  AppState({required this.repository});
 
-  final BusinessRepository _repository;
+  final BusinessRepository repository;
   int _selectedTab = 0;
   double _textScale = 1.0;
   bool _highContrast = false;
@@ -19,12 +19,12 @@ class AppState extends ChangeNotifier {
   bool get highContrast => _highContrast;
   bool get reduceMotion => _reduceMotion;
 
-  BusinessProfile get business => _repository.business;
+  BusinessProfile get business => repository.business;
 
-  List<BusinessTransaction> get transactions => _repository.transactions;
+  List<BusinessTransaction> get transactions => repository.transactions;
 
   BusinessSummary get summary =>
-      BusinessSummary.fromTransactions(_repository.transactions);
+      BusinessSummary.fromTransactions(repository.transactions);
 
   void selectTab(int index) {
     if (index == _selectedTab) return;
@@ -33,7 +33,7 @@ class AppState extends ChangeNotifier {
   }
 
   void addTransaction(BusinessTransaction transaction) {
-    _repository.addTransaction(transaction);
+    repository.addTransaction(transaction);
     notifyListeners();
   }
 

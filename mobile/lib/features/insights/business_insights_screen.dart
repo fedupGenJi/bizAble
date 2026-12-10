@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_state.dart';
 import '../../app/biz_able_theme.dart';
 import '../../domain/business_summary.dart';
-import '../../domain/business_transaction.dart';
 
 class BusinessInsightsScreen extends StatelessWidget {
   const BusinessInsightsScreen({super.key, required this.appState});

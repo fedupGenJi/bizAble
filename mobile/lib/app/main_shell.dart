@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_state.dart';
+import '../features/assistant/assistant_entry_screen.dart';
 import 'placeholder_tab.dart';
 import '../features/home/home_dashboard.dart';
 
@@ -29,12 +30,14 @@ class MainShell extends StatelessWidget {
         final destination = _destinations[appState.selectedTab];
         return Scaffold(
           appBar: AppBar(title: Text(destination.label)),
-          body: appState.selectedTab == 0
-              ? HomeDashboard(appState: appState)
-              : PlaceholderTab(
-                  icon: destination.selectedIcon,
-                  title: destination.label,
-                ),
+          body: switch (appState.selectedTab) {
+            0 => HomeDashboard(appState: appState),
+            3 => AssistantEntryScreen(appState: appState),
+            _ => PlaceholderTab(
+              icon: destination.selectedIcon,
+              title: destination.label,
+            ),
+          },
           bottomNavigationBar: NavigationBar(
             selectedIndex: appState.selectedTab,
             onDestinationSelected: appState.selectTab,

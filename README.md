@@ -8,5 +8,3 @@ BizAble is an accessible Flutter app concept for entrepreneurs with disabilities
 - **Business logic:** Typed models and predictable rules for transactions and totals.
 - **Data:** A repository boundary backed by local demo data first; API-backed repositories can be added later.
 - **Input and assistance:** Typing remains available alongside planned voice-assisted entry and optional read-aloud.
-
-The repository currently contains the Flutter starter scaffold. The BizAble screens and architecture above are planned and will be documented as they are implemented.

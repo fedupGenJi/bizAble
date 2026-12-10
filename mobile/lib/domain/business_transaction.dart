@@ -1,0 +1,30 @@
+enum TransactionType { sale, expense }
+
+class BusinessTransaction {
+  const BusinessTransaction({
+    required this.id,
+    required this.type,
+    required this.description,
+    required this.amount,
+    required this.category,
+    required this.occurredAt,
+    this.quantity,
+    this.unit,
+    this.unitPrice,
+    this.paymentMethod,
+  });
+
+  final String id;
+  final TransactionType type;
+  final String description;
+
+  /// Total amount in whole Nepali rupees for this demo transaction.
+  final int amount;
+
+  final String category;
+  final DateTime occurredAt;
+  final int? quantity;
+  final String? unit;
+  final int? unitPrice;
+  final String? paymentMethod;
+}

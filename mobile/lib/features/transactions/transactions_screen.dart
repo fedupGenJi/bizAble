@@ -57,11 +57,11 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
     }).toList();
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         BizAbleSpacing.page,
         BizAbleSpacing.page,
         BizAbleSpacing.page,
-        BizAbleSpacing.page * 2,
+        BizAbleSpacing.page * 2 + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
         Text(

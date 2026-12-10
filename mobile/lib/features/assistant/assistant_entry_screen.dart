@@ -74,7 +74,12 @@ class _AssistantEntryScreenState extends State<AssistantEntryScreen> {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(BizAbleSpacing.page),
+      padding: EdgeInsets.fromLTRB(
+        BizAbleSpacing.page,
+        BizAbleSpacing.page,
+        BizAbleSpacing.page,
+        BizAbleSpacing.page + MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         Text(
           'Tell BizAble what happened',

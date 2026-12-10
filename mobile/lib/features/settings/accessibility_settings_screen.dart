@@ -11,11 +11,11 @@ class AccessibilitySettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         BizAbleSpacing.page,
         BizAbleSpacing.page,
         BizAbleSpacing.page,
-        BizAbleSpacing.page * 2,
+        BizAbleSpacing.page * 2 + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
         Text(
@@ -153,24 +153,28 @@ class _SettingsSection extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(BizAbleSpacing.unit * 1.5),
-    decoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.surface,
+  // A Material (not a coloured Container) so the switch tiles' ink ripples
+  // paint on this card instead of being hidden behind it.
+  Widget build(BuildContext context) => Material(
+    color: Theme.of(context).colorScheme.surface,
+    shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(BizAbleSpacing.cardRadius),
-      border: Border.all(color: Theme.of(context).colorScheme.outline),
+      side: BorderSide(color: Theme.of(context).colorScheme.outline),
     ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: Theme.of(context).textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: BizAbleSpacing.unit),
-        ...children,
-      ],
+    child: Padding(
+      padding: const EdgeInsets.all(BizAbleSpacing.unit * 1.5),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: BizAbleSpacing.unit),
+          ...children,
+        ],
+      ),
     ),
   );
 }

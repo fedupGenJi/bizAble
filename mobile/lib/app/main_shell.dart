@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_state.dart';
+import 'floating_nav_bar.dart';
 import '../features/assistant/assistant_entry_screen.dart';
 import 'placeholder_tab.dart';
 import '../features/home/home_dashboard.dart';
@@ -12,16 +13,16 @@ class MainShell extends StatelessWidget {
 
   final AppState appState;
 
-  static const _destinations = <_AppDestination>[
-    _AppDestination('Home', Icons.home_outlined, Icons.home),
-    _AppDestination(
+  static const _destinations = <FloatingNavItem>[
+    FloatingNavItem('Home', Icons.home_outlined, Icons.home),
+    FloatingNavItem(
       'Transactions',
       Icons.receipt_long_outlined,
       Icons.receipt_long,
     ),
-    _AppDestination('Inventory', Icons.inventory_2_outlined, Icons.inventory_2),
-    _AppDestination('Assistant', Icons.mic_none, Icons.mic),
-    _AppDestination('Profile', Icons.person_outline, Icons.person),
+    FloatingNavItem('Inventory', Icons.inventory_2_outlined, Icons.inventory_2),
+    FloatingNavItem('Assistant', Icons.mic_none, Icons.mic),
+    FloatingNavItem('Profile', Icons.person_outline, Icons.person),
   ];
 
   @override
@@ -42,28 +43,17 @@ class MainShell extends StatelessWidget {
               title: destination.label,
             ),
           },
-          bottomNavigationBar: NavigationBar(
+          // Content scrolls behind the floating bar; tab screens pad their
+          // lists by MediaQuery padding so nothing ends up hidden under it.
+          extendBody: true,
+          bottomNavigationBar: FloatingNavBar(
+            items: _destinations,
             selectedIndex: appState.selectedTab,
-            onDestinationSelected: appState.selectTab,
-            destinations: [
-              for (final item in _destinations)
-                NavigationDestination(
-                  icon: Icon(item.icon),
-                  selectedIcon: Icon(item.selectedIcon),
-                  label: item.label,
-                ),
-            ],
+            onSelected: appState.selectTab,
+            highContrast: appState.highContrast,
           ),
         );
       },
     );
   }
-}
-
-class _AppDestination {
-  const _AppDestination(this.label, this.icon, this.selectedIcon);
-
-  final String label;
-  final IconData icon;
-  final IconData selectedIcon;
 }

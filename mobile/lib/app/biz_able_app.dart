@@ -11,11 +11,26 @@ class BizAbleApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'BizAble',
-      debugShowCheckedModeBanner: false,
-      theme: BizAbleTheme.light(),
-      home: MainShell(appState: appState),
+    return AnimatedBuilder(
+      animation: appState,
+      builder: (context, _) => MaterialApp(
+        title: 'BizAble',
+        debugShowCheckedModeBanner: false,
+        theme: BizAbleTheme.light(highContrast: appState.highContrast),
+        builder: (context, child) {
+          final media = MediaQuery.of(context);
+          final systemScale = media.textScaler.scale(1);
+          return MediaQuery(
+            data: media.copyWith(
+              textScaler: TextScaler.linear(systemScale * appState.textScale),
+              disableAnimations:
+                  media.disableAnimations || appState.reduceMotion,
+            ),
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
+        home: MainShell(appState: appState),
+      ),
     );
   }
 }

@@ -20,18 +20,26 @@ abstract final class BizAbleSpacing {
 }
 
 abstract final class BizAbleTheme {
-  static ThemeData light() {
+  static ThemeData light({bool highContrast = false}) {
+    final foreground = highContrast
+        ? const Color(0xFF000000)
+        : BizAbleColors.text;
+    final primary = highContrast ? const Color(0xFF00383D) : BizAbleColors.teal;
+    final pageBackground = highContrast
+        ? Colors.white
+        : BizAbleColors.background;
     final colorScheme =
         ColorScheme.fromSeed(
-          seedColor: BizAbleColors.teal,
+          seedColor: primary,
           brightness: Brightness.light,
         ).copyWith(
-          primary: BizAbleColors.teal,
+          primary: primary,
           onPrimary: Colors.white,
           secondary: BizAbleColors.yellow,
           onSecondary: BizAbleColors.text,
-          surface: BizAbleColors.background,
-          onSurface: BizAbleColors.text,
+          surface: pageBackground,
+          onSurface: foreground,
+          onSurfaceVariant: foreground,
           error: BizAbleColors.error,
           onError: Colors.white,
         );
@@ -39,32 +47,37 @@ abstract final class BizAbleTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: BizAbleColors.background,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: BizAbleColors.background,
-        foregroundColor: BizAbleColors.text,
+      scaffoldBackgroundColor: pageBackground,
+      appBarTheme: AppBarTheme(
+        backgroundColor: pageBackground,
+        foregroundColor: foreground,
         centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
-      navigationBarTheme: const NavigationBarThemeData(
+      navigationBarTheme: NavigationBarThemeData(
         height: 88,
-        backgroundColor: BizAbleColors.background,
-        indicatorColor: BizAbleColors.tealSurface,
+        backgroundColor: pageBackground,
+        indicatorColor: highContrast
+            ? const Color(0xFFCDEFEA)
+            : BizAbleColors.tealSurface,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white,
+        fillColor: pageBackground,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(BizAbleSpacing.cardRadius),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(BizAbleSpacing.cardRadius),
-          borderSide: const BorderSide(color: Color(0xFFB8C8C8)),
+          borderSide: BorderSide(
+            color: highContrast ? Colors.black : const Color(0xFF667778),
+            width: highContrast ? 1.5 : 1,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(BizAbleSpacing.cardRadius),
-          borderSide: const BorderSide(color: BizAbleColors.teal, width: 2),
+          borderSide: BorderSide(color: primary, width: highContrast ? 3 : 2),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(

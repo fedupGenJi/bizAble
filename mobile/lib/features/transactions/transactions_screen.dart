@@ -30,6 +30,11 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   Widget build(BuildContext context) {
     final allTransactions = widget.appState.transactions.toList()
       ..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
+    if (allTransactions.isEmpty) {
+      return _EmptyBusinessState(
+        onAddRecord: () => widget.appState.selectTab(3),
+      );
+    }
     final today = DateTime.now();
     final todayTransactions = allTransactions
         .where((item) => _sameDay(item.occurredAt, today))
@@ -267,6 +272,37 @@ class _EmptyResults extends StatelessWidget {
         Text('No matching records'),
         Text('Try a different search or filter.'),
       ],
+    ),
+  );
+}
+
+class _EmptyBusinessState extends StatelessWidget {
+  const _EmptyBusinessState({required this.onAddRecord});
+
+  final VoidCallback onAddRecord;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(BizAbleSpacing.page),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.receipt_long_outlined, size: 48),
+          const SizedBox(height: BizAbleSpacing.unit * 2),
+          Text('No records yet', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: BizAbleSpacing.unit),
+          const Text(
+            'Add your first sale or expense to start a business record.',
+          ),
+          const SizedBox(height: BizAbleSpacing.unit * 2),
+          FilledButton.icon(
+            onPressed: onAddRecord,
+            icon: const Icon(Icons.add),
+            label: const Text('Add a record'),
+          ),
+        ],
+      ),
     ),
   );
 }

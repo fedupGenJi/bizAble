@@ -21,8 +21,7 @@ class PlaceholderTab extends StatelessWidget {
           Text(title, style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: BizAbleSpacing.unit),
           Text(
-            'This area is part of the BizAble demo. Its screen will be added '
-            'in the next development slices.',
+            'This section is not included in the current BizAble prototype yet.',
             style: Theme.of(context).textTheme.bodyLarge,
           ),
         ],

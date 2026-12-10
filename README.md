@@ -1,10 +1,14 @@
 # BizAble
 
-BizAble is an accessible Flutter app concept for entrepreneurs with disabilities in Nepal. The first milestone is a demo-data prototype for recording sales and expenses, reviewing entries before saving, and seeing a simple business dashboard.
+BizAble is an accessible mobile business assistant for entrepreneurs with disabilities in Nepal. It is designed to make everyday business records easier to manage and understand.
 
-## Intended architecture
+## The experience
 
-- **Presentation:** Flutter screens and reusable accessible components, organized around user flows.
-- **Business logic:** Typed models and predictable rules for transactions and totals.
-- **Data:** A repository boundary backed by local demo data first; API-backed repositories can be added later.
-- **Input and assistance:** Typing remains available alongside planned voice-assisted entry and optional read-aloud.
+- Record sales and expenses in a clear, simple way.
+- Review and correct an entry before it is saved.
+- See daily activity and business summaries in plain language.
+- Use English or Nepali, with accessibility settings to adapt the app to individual needs.
+
+## How the app is organized
+
+BizAble is built with Flutter. During the prototype, the app uses sample business data stored on the device. The data layer is designed so live services can be connected later, after the backend APIs are agreed.

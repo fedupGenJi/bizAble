@@ -4,6 +4,7 @@ import '../../app/app_state.dart';
 import '../../app/biz_able_theme.dart';
 import '../../domain/business_summary.dart';
 import '../../domain/business_transaction.dart';
+import '../insights/business_insights_screen.dart';
 
 class HomeDashboard extends StatelessWidget {
   const HomeDashboard({super.key, required this.appState});
@@ -131,6 +132,8 @@ class HomeDashboard extends StatelessWidget {
               const Divider(height: BizAbleSpacing.unit * 3),
           ],
         const SizedBox(height: BizAbleSpacing.page),
+        _InsightsLink(appState: appState),
+        const SizedBox(height: BizAbleSpacing.page),
         const _DemoDataNote(),
       ],
     );
@@ -146,6 +149,50 @@ class HomeDashboard extends StatelessWidget {
     if (hour < 17) return 'Good afternoon';
     return 'Good evening';
   }
+}
+
+class _InsightsLink extends StatelessWidget {
+  const _InsightsLink({required this.appState});
+
+  final AppState appState;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: 'Business insights. View weekly sales and expense summaries.',
+    child: Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(BizAbleSpacing.cardRadius),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => BusinessInsightsScreen(appState: appState),
+          ),
+        ),
+        child: const Padding(
+          padding: EdgeInsets.all(BizAbleSpacing.unit * 2),
+          child: Row(
+            children: [
+              Icon(Icons.insights, color: BizAbleColors.teal),
+              SizedBox(width: BizAbleSpacing.unit * 1.5),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Business insights',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    Text('See how sales and expenses change over time'),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _MetricCard extends StatelessWidget {

@@ -4,6 +4,7 @@ import 'app_state.dart';
 import '../features/assistant/assistant_entry_screen.dart';
 import 'placeholder_tab.dart';
 import '../features/home/home_dashboard.dart';
+import '../features/transactions/transactions_screen.dart';
 
 class MainShell extends StatelessWidget {
   const MainShell({super.key, required this.appState});
@@ -32,6 +33,7 @@ class MainShell extends StatelessWidget {
           appBar: AppBar(title: Text(destination.label)),
           body: switch (appState.selectedTab) {
             0 => HomeDashboard(appState: appState),
+            1 => TransactionsScreen(appState: appState),
             3 => AssistantEntryScreen(appState: appState),
             _ => PlaceholderTab(
               icon: destination.selectedIcon,

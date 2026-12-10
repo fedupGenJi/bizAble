@@ -1,0 +1,14 @@
+# Local working documents and design references
+*.pdf
+*.fig
+/output/pdf/
+/references/
+/scripts/
+
+# Temporary generation and preview files
+/tmp/
+
+# Local secrets
+.env
+.env.*
+!.env.example
